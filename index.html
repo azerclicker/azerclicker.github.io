@@ -460,7 +460,7 @@ const S0=()=>({bal:2,tut:{off:0,d:{}},mats:{},fg:{},bk:{},fac:null,cls:null,pc:{
    - copies de secours : « azer1_prever » (la partie telle qu’elle était avec la version précédente du jeu, gardée jusqu’à la prochaine mise à jour),
      « azer1_bk1/2/3 » (copies automatiques toutes les 10 minutes, les 3 dernières) ;
    - valeurs par défaut complétées en profondeur (deepDef) pour les anciennes sauvegardes. */
-const GAMEVER="2026.12.21";
+const GAMEVER="2026.12.21.2";
 const deepDef=(d,o)=>{for(const k in d){const dv=d[k],ov=o[k];if(ov===undefined||(ov===null&&dv!==null))o[k]=dv;else if(dv&&typeof dv==="object"&&!Array.isArray(dv)&&ov&&typeof ov==="object"&&!Array.isArray(ov))deepDef(dv,ov)}return o};
 const SVK=["azer1_prever","azer1_bk1","azer1_bk2","azer1_bk3"];
 const svBkRead=k=>{try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&x.d&&x.t){const o=JSON.parse(x.d);if(o&&typeof o==="object"&&Array.isArray(o.kills))return x}}catch(e){}return null};
@@ -519,7 +519,10 @@ const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",")+"\u202fM":n>=1e3?(n/1e3)
 const CAPS=[20,20,20,20,20,20]; /* niveau maximum de chaque sort selon sa position (les derniers sorts montent plus haut) */
 const CAPP=[0,0,0,0,0,4,6,8,10]; /* rangs de sorts en plus selon le palier débloqué : 20 jusqu’au palier 5, puis 24 · 26 · 28 · 30 */
 const capB=()=>{try{return CAPP[zFront().top-1]||0}catch(e){return 0}};
-const maxl=u=>(CAPS[Math.max(0,UL().indexOf(u))]||15)+capB();
+const PCAP=[5,8,11,13]; /* 21/12 : niveau maximum des sorts selon le palier débloqué (1 → 5, 2 → 8, 3 → 11, 4 → 13 ; ensuite plafond normal) : on ne prend plus d’avance en farmant les premières zones */
+const pCap=()=>{try{return PCAP[zFront().top-1]||99}catch(e){return 99}};
+const maxl0=u=>(CAPS[Math.max(0,UL().indexOf(u))]||15)+capB();
+const maxl=u=>Math.min(maxl0(u),pCap());
 const CXT=1.06; /* au-delà du niveau 20 : surcoût qui grandit à chaque niveau (×1,19 au niv. 22, ×1,8 au 24, ×3,4 au 26, ×8 au 28, ×25 au 30) */
 /* Perles de puissance : à partir du niveau 16, un sort demande aussi des perles (1 au niv. 16, 2 au 17 … 5 au 20, puis 5 par niveau).
    Donjons : le boss final a une chance d’en donner 1 selon le tier (20 % au palier 2, +5 % par palier, +10 % en élite) ; à partir du T5 (palier 6), chaque boss intermédiaire a aussi 10 % d’en donner 1 et dans les raids (boss final : 3, boss intermédiaires : 30 % d’en avoir 1). */
@@ -529,7 +532,8 @@ function pearlDrop(fin,rd){const d=DX();let n=0;if(rd){if(fin)n=3;else if(Math.r
  if(n){S.pr=(S.pr||0)+n;log("🔮 "+mob.n+" lâche "+(n>1?n+" perles":"une perle")+" de puissance ! (total "+S.pr+")");try{hfToast("🔮 Perle de puissance"+(n>1?" ×"+n:""))}catch(e){}}}
 const C15=1.4; /* à partir du niveau 16 : +40 % de surcoût par niveau (×1,4 au 16 … ×5,4 au 20), conservé au-delà */
 const cxt=l=>{const k=l-19,a=Math.pow(C15,Math.min(5,Math.max(0,l-14)));return a*(k>0?Math.pow(CXT,k*(k+1)/2):1)};
-const cost=u=>Math.ceil(u.c*Math.pow(u.g,L(u.id))*cxt(L(u.id)));
+const SPM=[1,1,1,1,2,2,2,3,3,3,3,3,2.5,2,1.6]; /* 21/12 : surcoût des premiers niveaux (index = niveau actuel) : niv. 5-7 ×2, 8-12 ×3, puis 13 ×2,5 · 14 ×2 · 15 ×1,6 ; à partir du 16, prix d’avant (raids inchangés). Le prix ne baisse jamais d’un niveau au suivant. */
+const cost=u=>{const l=L(u.id);return Math.ceil(u.c*Math.pow(u.g,l)*cxt(l)*(SPM[l]||1))};
 const msR=()=>{const r=(S.ms&&S.ms.r)||{};if(r.p)delete r.p;return r};
 const msv=k=>{const r=msR();return k==="c"?(1+0.02*(r.c||0))*(1+0.008*(r.w||0)):k==="d"?(1+0.02*(r.d||0))*(1+0.008*(r.w||0)):k==="g"?1+0.05*(r.g||0):k==="e"?1+0.05*(r.e||0):k==="r"?1-0.03*(r.r||0):k==="p"?1+0.05*(r.p||0):1};
 const CRITB=5,CRITMAX=75;
@@ -1252,12 +1256,13 @@ function dqCheck(){
  S.dq.q.forEach(q=>{if(q.t==="mob"&&q.need===30&&!q.claimed)q.need=20});
  S.dq.q=S.dq.q.map(q=>(q.have>0||q.claimed||dqValid(q))?q:(dqNew(q.t)||q));
 }
+const DQLOW=0.25; /* 21/12 : paliers 1 à 3, l’or des quêtes de zone (monstres, collecte, boss, champion) est divisé par 4 (≈ 60 monstres au lieu de 240) : les premiers sorts ne s’achètent plus d’un coup. Essences, composants et quêtes de donjon inchangés. */
 function dqRew(q){
- const R=Z[dqRef()]||Z[S.zone],zg=R.hp*2*GM()/3;
- if(q.t==="mob")return{g:Math.ceil(zg*20*6)};
- if(q.t==="item")return{g:Math.ceil(zg*20*6.5),es:1};
- if(q.t==="boss")return{g:Math.ceil(zg*20*7),es:1};
- if(q.t==="champ")return{g:Math.ceil(R.hp*6*GM()/2*q.need*3),es:2,mat:matUse(q.z)?q.z:undefined};
+ const r0=dqRef(),R=Z[r0]||Z[S.zone],zg=R.hp*2*GM()/3,lf=zPal(r0)<=3?DQLOW:1;
+ if(q.t==="mob")return{g:Math.ceil(zg*20*6*lf)};
+ if(q.t==="item")return{g:Math.ceil(zg*20*6.5*lf),es:1};
+ if(q.t==="boss")return{g:Math.ceil(zg*20*7*lf),es:1};
+ if(q.t==="champ")return{g:Math.ceil(R.hp*6*GM()/2*q.need*3*lf),es:2,mat:matUse(q.z)?q.z:undefined};
  if(q.t==="dun"){const top=Math.max(DG[q.k].cost,...dqDuns().map(k=>DG[k].cost));return{g:Math.ceil(top*q.need*1.5),es:3,item:"dfin"}}
  const top=Math.max(DG[q.k].cost,...RAIDS.filter(raidOk).map(k=>DG[k].cost));
  return{g:Math.ceil(top*q.need*2.5),es:12,item:"rfin",mat:XC[q.k]!==undefined&&matUse(XC[q.k])?XC[q.k]:undefined,xm:1};
@@ -1455,7 +1460,7 @@ function rrKill(){try{S.stt.rr++}catch(e){}mqEv("r");
 }
 function rrUI(){
  if(!S.cls)return;
- {const cb=capB();if(S.capN===undefined)S.capN=cb;else if(cb>S.capN){S.capN=cb;log("📈 Nouveaux rangs de sorts débloqués : niveau maximum "+(20+cb)+" !");try{hfToast("📈 Sorts : niveau max "+(20+cb))}catch(e){}}}const r=rrActive();
+ {const pc=pCap();if(S.capP===undefined)S.capP=pc;else if(pc>S.capP){S.capP=pc;if(pc<99){log("📈 Nouveau palier : tes sorts peuvent monter jusqu’au niveau "+pc+" !");try{hfToast("📈 Sorts : niveau max "+pc)}catch(e){}}else{log("📈 Nouveau palier : tes sorts n’ont plus de limite de palier !");try{hfToast("📈 Sorts : niveau max 15 (puis 20 avec les perles)")}catch(e){}}}}{const cb=capB();if(S.capN===undefined)S.capN=cb;else if(cb>S.capN){S.capN=cb;log("📈 Nouveaux rangs de sorts débloqués : niveau maximum "+(20+cb)+" !");try{hfToast("📈 Sorts : niveau max "+(20+cb))}catch(e){}}}const r=rrActive();
  if(r&&S.rr.a!==r.s){S.rr.a=r.s;log("💀 Un monstre rare, "+r.nm+" ("+r.m+"), rôde dans "+Z[r.z].n+" ! Repère le 💀 sur la carte.");try{hfToast("💀 Monstre rare : "+r.nm)}catch(x){}}
  const bn=$("rrBanner");if(!bn)return;const show=!!r&&!dun&&!conf,here=!!r&&S.zone===r.z,sig=[show,r&&r.s,here,S.rr.n].join("|");
  if(sig!==bn.dataset.s){bn.dataset.s=sig;bn.style.display=show?"":"none";
@@ -1620,7 +1625,7 @@ $("svdl").onclick=()=>{const c=svExport(),b=new Blob([c],{type:"text/plain"}),a=
    (récupérés via « Obtenir le lien prérempli » dans Google Forms). Tant que FB.form est vide, le message est copié dans le presse-papiers. */
 const FB={form:"https://docs.google.com/forms/d/e/1FAIpQLScJ8BChJToYq0e7dEX5cOF-yGxPuzc5sRZcGScOlzMSZ1BBoA/viewform",f:{type:"entry.1085839050",note:"entry.1038051007",msg:"entry.1913547317",nick:"entry.1496825022",ctx:"entry.938001040",save:"entry.502504670"},contact:""};
 const FBT=["🐞 Bug","⚖️ Équilibrage","💡 Idée","🎨 Graphismes","❓ Pas clair","💬 Autre"];
-const NEWS=[] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
+const NEWS=[["2026.12.21.2",["📈 Sorts : leur niveau maximum dépend maintenant du palier débloqué (5 au palier 1, 8 au palier 2, 11 au palier 3, 13 au palier 4, puis normal). Les premiers niveaux coûtent aussi plus cher : la progression du début est plus posée.", "📜 Quêtes du journal : aux paliers 1 à 3, les quêtes de zone rapportent moins d’or (elles en donnaient bien plus que les monstres eux-mêmes)."]]] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
 const ERRS=[];let errToast=0;
 const errAdd=(m,src)=>{ERRS.push(new Date().toLocaleTimeString("fr-FR")+" "+String(m).slice(0,200)+(src?" @"+src:""));if(ERRS.length>5)ERRS.shift();
  if(!errToast){errToast=1;try{hfToast("⚠️ Un petit problème est survenu. Tu peux le signaler avec 💬 Donner mon avis.")}catch(e){}}};
@@ -2684,7 +2689,7 @@ function ui(){try{rcolInit()}catch(e){}try{upStUI()}catch(e){}try{dqCdUI()}catch
   const d=document.createElement("div");d.className="up";
   {const k0=Object.keys(u.fx)[0],nx=u.fx[k0]*(k0=="a"?1:Math.pow(u.g,L(u.id)))*(1+FGS*(S.fg[u.id]||0)),un={d:"DPS",c:"dégâts/clic",m:"% de DPS",a:"clic auto/s"}[k0]||"",vv=k0=="m"?Math.round(nx*1000)/10:k0=="a"?Math.round(nx*100)/100:Math.max(1,Math.round(nx*pr2())),dt=k0=="l"?u.d:"prochain niveau : +"+vv.toLocaleString("fr-FR")+" "+un+(/saignement/.test(u.d)?" (saignement)":"");
   d.innerHTML="<div>"+u.n+" <span class='mut'>niv. "+L(u.id)+"/"+maxl(u)+"<br>"+dt+"</span></div>";}
-  const mx=L(u.id)>=maxl(u),pn=prl(u),b=document.createElement("button");b.innerHTML=mx?"Max":"💰 "+poH(cost(u))+(pn?" · 🔮 "+pn:"");b.disabled=mx||S.gold<cost(u)||(S.pr||0)<pn;if(pn&&!mx)b.title="Demande aussi "+pn+" perle"+(pn>1?"s":"")+" de puissance (tu en as "+(S.pr||0)+") — elles tombent sur les boss de fin de donjon, sur les boss intermédiaires à partir du T5 et dans les raids";
+  const mx=L(u.id)>=maxl(u),pn=prl(u),b=document.createElement("button");b.innerHTML=mx?(L(u.id)<maxl0(u)?"Max · palier":"Max"):"💰 "+poH(cost(u))+(pn?" · 🔮 "+pn:"");b.disabled=mx||S.gold<cost(u)||(S.pr||0)<pn;if(mx&&L(u.id)<maxl0(u))b.title="Débloque le palier suivant pour monter ce sort plus haut";if(pn&&!mx)b.title="Demande aussi "+pn+" perle"+(pn>1?"s":"")+" de puissance (tu en as "+(S.pr||0)+") — elles tombent sur les boss de fin de donjon, sur les boss intermédiaires à partir du T5 et dans les raids";
   b.onclick=()=>{if(!mx&&S.gold>=cost(u)&&(S.pr||0)>=pn){S.gold-=cost(u);S.pr=(S.pr||0)-pn;S.lv[u.id]=L(u.id)+1;save();ui()}};
   d.appendChild(b);$("ups").appendChild(d);
  });}
