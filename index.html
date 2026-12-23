@@ -460,7 +460,7 @@ const S0=()=>({bal:2,tut:{off:0,d:{}},mats:{},fg:{},bk:{},fac:null,cls:null,pc:{
    - copies de secours : « azer1_prever » (la partie telle qu’elle était avec la version précédente du jeu, gardée jusqu’à la prochaine mise à jour),
      « azer1_bk1/2/3 » (copies automatiques toutes les 10 minutes, les 3 dernières) ;
    - valeurs par défaut complétées en profondeur (deepDef) pour les anciennes sauvegardes. */
-const GAMEVER="2026.12.21.2";
+const GAMEVER="2026.12.23.2";
 const deepDef=(d,o)=>{for(const k in d){const dv=d[k],ov=o[k];if(ov===undefined||(ov===null&&dv!==null))o[k]=dv;else if(dv&&typeof dv==="object"&&!Array.isArray(dv)&&ov&&typeof ov==="object"&&!Array.isArray(ov))deepDef(dv,ov)}return o};
 const SVK=["azer1_prever","azer1_bk1","azer1_bk2","azer1_bk3"];
 const svBkRead=k=>{try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&x.d&&x.t){const o=JSON.parse(x.d);if(o&&typeof o==="object"&&Array.isArray(o.kills))return x}}catch(e){}return null};
@@ -948,7 +948,7 @@ const hfRw=(id,m)=>{const i=hfN(id).indexOf(m);
 let zmC={t:0,g:0,d:0};const zmN=()=>{const t=Date.now();if(t-zmC.t>1000){let g=0,d=0;ALLZ.forEach(i=>{if(S.hf&&S.hf["z:"+i+"|500"])g++;if(S.hf&&S.hf["z:"+i+"|1000"])d++});zmC={t,g,d}}return zmC};const ZMD=()=>1+zmN().d/100,ZMG=()=>1+zmN().g/100;
 const hfGive=(id,m)=>{const r=hfRw(id,m);if(r.g)S.gold+=r.g;if(r.e)S.es=(S.es||0)+r.e;if(r.p)S.pr=(S.pr||0)+r.p};
 const hfTxt=(id,m)=>{const r=hfRw(id,m),a=[];if(r.p)a.push(r.p+" perle"+(r.p>1?"s":"")+" de puissance");if(r.e)a.push(r.e+" essences");if(r.g)a.push(po(r.g)+"");if(r.og)a.push("+1 % d’or (permanent)");if(r.dg)a.push("+1 % de dégâts (permanent)");if(id[0]==="d"&&m===50)a.push("relance auto");return a.join(" + ")};
-const hfSync=()=>{S.kills.forEach((k,i)=>{const id="z:"+i;if(k>(S.tk[id]||0))S.tk[id]=k});Object.keys(S.tk).forEach(id=>hfN(id).forEach(m=>{if(S.tk[id]>=m&&!S.hf[id+"|"+m]){S.hf[id+"|"+m]=1;hfGive(id,m)}}))};
+const hfSync=()=>{try{GM()}catch(e){setTimeout(hfSync,0);return} /* 23/12 : au chargement, GM n’est pas encore défini : on attend la fin du script, sinon le jeu plante si un haut fait de zone est dû */ S.kills.forEach((k,i)=>{const id="z:"+i;if(k>(S.tk[id]||0))S.tk[id]=k});Object.keys(S.tk).forEach(id=>hfN(id).forEach(m=>{if(S.tk[id]>=m&&!S.hf[id+"|"+m]){S.hf[id+"|"+m]=1;hfGive(id,m)}}))};
 /* retrait des bonus d’objets « or », « composant » et « clic automatique » : les anciens objets sont convertis (même rareté) */
 const EQMIG={g:["c",1],t:["x",1.5],a:["y",100]};
 function eqMig(){const cv=b=>{if(b&&EQMIG[b.k]){const m=EQMIG[b.k];b.k=m[0];b.v=Math.round(b.v*m[1]*100)/100}};
@@ -1625,7 +1625,7 @@ $("svdl").onclick=()=>{const c=svExport(),b=new Blob([c],{type:"text/plain"}),a=
    (récupérés via « Obtenir le lien prérempli » dans Google Forms). Tant que FB.form est vide, le message est copié dans le presse-papiers. */
 const FB={form:"https://docs.google.com/forms/d/e/1FAIpQLScJ8BChJToYq0e7dEX5cOF-yGxPuzc5sRZcGScOlzMSZ1BBoA/viewform",f:{type:"entry.1085839050",note:"entry.1038051007",msg:"entry.1913547317",nick:"entry.1496825022",ctx:"entry.938001040",save:"entry.502504670"},contact:""};
 const FBT=["🐞 Bug","⚖️ Équilibrage","💡 Idée","🎨 Graphismes","❓ Pas clair","💬 Autre"];
-const NEWS=[["2026.12.21.2",["📈 Sorts : leur niveau maximum dépend maintenant du palier débloqué (5 au palier 1, 8 au palier 2, 11 au palier 3, 13 au palier 4, puis normal). Les premiers niveaux coûtent aussi plus cher : la progression du début est plus posée.", "📜 Quêtes du journal : aux paliers 1 à 3, les quêtes de zone rapportent moins d’or (elles en donnaient bien plus que les monstres eux-mêmes)."]]] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
+const NEWS=[["2026.12.23.2",["💤 Or gagné jeu fermé : 25 % de ce que tu gagnes en jouant (au lieu de 50 %), toujours 8 h maximum. Un bug donnait aussi 3 fois trop d’or dans les zones faciles, jeu fermé comme pour les classes en arrière-plan : il est corrigé. L’or déjà gagné est conservé."]],["2026.12.23",["💬 Une petite question « Le jeu te plaît ? » apparaît une seule fois, quand tu termines ta première zone du palier 5.", "🐞 Correction d’un problème de chargement qui pouvait toucher certaines anciennes sauvegardes."]],["2026.12.21.2",["📈 Sorts : leur niveau maximum dépend maintenant du palier débloqué (5 au palier 1, 8 au palier 2, 11 au palier 3, 13 au palier 4, puis normal). Les premiers niveaux coûtent aussi plus cher : la progression du début est plus posée.", "📜 Quêtes du journal : aux paliers 1 à 3, les quêtes de zone rapportent moins d’or (elles en donnaient bien plus que les monstres eux-mêmes)."]]] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
 const ERRS=[];let errToast=0;
 const errAdd=(m,src)=>{ERRS.push(new Date().toLocaleTimeString("fr-FR")+" "+String(m).slice(0,200)+(src?" @"+src:""));if(ERRS.length>5)ERRS.shift();
  if(!errToast){errToast=1;try{hfToast("⚠️ Un petit problème est survenu. Tu peux le signaler avec 💬 Donner mon avis.")}catch(e){}}};
@@ -1642,6 +1642,13 @@ $("fbstar").onclick=e=>{const n=+(e.target.dataset.n||0);if(n){fbNote=fbNote===n
 $("fbsee").onclick=e=>{e.preventDefault();const v=$("fbctxv");v.textContent=fbCtx();v.style.display=v.style.display==="none"?"block":"none"};
 $("fbbtn").onclick=()=>fbOpen();$("fbclose").onclick=()=>$("fbwin").style.display="none";
 $("fbwin").onclick=e=>{if(e.target===$("fbwin"))$("fbwin").style.display="none"};
+function fbPost(v){
+   let ifr=$("fbifr");if(!ifr){ifr=document.createElement("iframe");ifr.name="fbifr";ifr.id="fbifr";ifr.style.display="none";document.body.appendChild(ifr)}
+   const f=document.createElement("form");f.method="POST";f.target="fbifr";f.acceptCharset="UTF-8";f.style.display="none";
+   f.action=FB.form.replace(/\/(viewform|formResponse).*$/,"")+"/formResponse";
+   Object.keys(FB.f).forEach(k=>{if(FB.f[k]&&v[k]){const t=document.createElement("textarea");t.name=FB.f[k];t.value=v[k];f.appendChild(t)}});
+   document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),2000);
+}
 async function fbSend(){
  const out=$("fbmsgout"),msg=$("fbmsg").value.trim();out.style.color="";
  if(!fbType){out.textContent="Choisis d’abord un sujet.";out.style.color="#e07050";return}
@@ -1652,17 +1659,31 @@ async function fbSend(){
  if(FB.form){
   /* envoi par un formulaire HTML caché vers une iframe cachée : méthode la plus fiable avec Google Forms (marche aussi en local, sans souci de CORS) */
   try{$("fbsend").disabled=true;
-   let ifr=$("fbifr");if(!ifr){ifr=document.createElement("iframe");ifr.name="fbifr";ifr.id="fbifr";ifr.style.display="none";document.body.appendChild(ifr)}
-   const f=document.createElement("form");f.method="POST";f.target="fbifr";f.acceptCharset="UTF-8";f.style.display="none";
-   f.action=FB.form.replace(/\/(viewform|formResponse).*$/,"")+"/formResponse";
-   Object.keys(FB.f).forEach(k=>{if(FB.f[k]&&v[k]){const t=document.createElement("textarea");t.name=FB.f[k];t.value=v[k];f.appendChild(t)}});
-   document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),2000);
+   fbPost(v);
    fbLast=Date.now();out.textContent="✅ Merci, ton avis a bien été envoyé !";out.style.color="#2ecc71";$("fbmsg").value="";fbNote=0;fbDraw();try{S.fbn=(S.fbn||0)+1;save()}catch(e){}
   }catch(e){out.textContent="Envoi impossible (connexion ?). Ton message a été copié : tu peux le coller ailleurs.";try{navigator.clipboard.writeText(txt)}catch(x){}}
   finally{$("fbsend").disabled=false}
  }else{try{await navigator.clipboard.writeText(txt);out.textContent="📋 Ton message a été copié. Colle-le"+(FB.contact?" à : "+FB.contact:" là où tu échanges avec le créateur du jeu")+".";out.style.color="#2ecc71"}catch(e){$("fbmsg").value=txt;$("fbmsg").select();out.textContent="Copie le texte ci-dessus (Ctrl+C) et envoie-le au créateur du jeu."}}
 }
 $("fbsend").onclick=fbSend;
+/* 23/12 : « Le jeu te plaît ? », une seule fois, quand une zone du palier 5 est terminée (toutes les zones inférieures ouvertes), hors donjon. Réponse dans le même Google Forms : sujet « 💬 Autre » (une valeur inconnue serait refusée), pouce au début du message. S.avi : 1 = répondu ou fermé. */
+let avV=0;
+function avEnd(t){S.avi=1;save();const w=$("avwin");if(!w)return;if(t){w.innerHTML='<div style="text-align:center;color:var(--ok)">✅ Merci pour ton avis !</div>';setTimeout(()=>w.remove(),3500)}else w.remove()}
+function avSend(c){try{fbPost({type:"💬 Autre",msg:"[Le jeu te plaît ?] "+(avV>0?"👍 Oui":"👎 Pas trop")+(c?"\n"+c:""),ctx:fbCtx()})}catch(e){}avEnd(1)}
+function avUI(){
+ if(S.avi||dun||!S.cls||!FB.form||$("avwin")||document.hidden||!zFront().free||[...document.querySelectorAll(".ovl")].some(o=>getComputedStyle(o).display!=="none"))return;
+ avV=0;const w=document.createElement("div");w.id="avwin";w.className="card";w.style.cssText="position:fixed;right:16px;bottom:16px;z-index:900;width:320px;max-width:90vw;box-sizing:border-box;border-color:var(--ac);box-shadow:0 6px 24px #000a";
+ w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:var(--ac);font-size:17px">Le jeu te plaît ?</b><button id="avx" aria-label="Fermer" style="padding:0 8px">×</button></div>
+<div class="mut" style="margin:4px 0 10px">Bravo, toutes les zones sont ouvertes ! Ton avis aide à améliorer AzerClicker.</div>
+<div style="display:flex;gap:8px"><button id="avu" style="flex:1">👍 Oui</button><button id="avd" style="flex:1">👎 Pas trop</button></div>
+<div id="avc" style="display:none;margin-top:10px"><label for="avt" id="avq" style="display:block;margin-bottom:5px"></label><textarea id="avt" maxlength="1500" placeholder="Facultatif" style="width:100%;box-sizing:border-box;height:64px;resize:none;font-family:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px"></textarea><button id="avs" class="on" style="width:100%;margin-top:8px">Envoyer</button><div class="mut" style="font-size:11px;margin-top:6px">Envoyé avec quelques infos de jeu (version, progression, écran).</div></div>`;
+ document.body.appendChild(w);
+ const pick=v=>{avV=v;$("avu").className=v>0?"on":"";$("avd").className=v<0?"on":"";$("avc").style.display="block";$("avq").textContent=v>0?"Qu’est-ce que tu aimerais voir en plus ?":"Qu’est-ce qui t’a gêné ?"};
+ $("avu").onclick=()=>pick(1);$("avd").onclick=()=>pick(-1);
+ $("avs").onclick=()=>avSend($("avt").value.trim());
+ $("avx").onclick=()=>avV?avSend(""):avEnd(0); /* pouce déjà choisi : on l’envoie, sans le commentaire */
+}
+setInterval(()=>{try{const w=$("avwin");if(w)w.style.display=dun?"none":"";avUI()}catch(e){}},3000);
 /* version et nouveautés */
 $("gver").textContent="AzerClicker · version "+GAMEVER+" · nouveautés";
 function nwOpen(){$("nwbody").innerHTML=NEWS.length?"":`<div class="mut">Pas encore de nouveautés : tu joues à la première version publique. Bon jeu !</div>`;if(NEWS.length)$("nwbody").innerHTML=NEWS.map(([v,l])=>`<div style="margin-bottom:8px"><b>Version ${v}</b><ul style="margin:4px 0 0 18px;padding:0">${l.map(x=>`<li style="margin:3px 0">${x}</li>`).join("")}</ul></div>`).join("");$("nwwin").style.display="flex"}
@@ -2714,15 +2735,17 @@ try{new ResizeObserver(()=>{const w=$("stage").clientWidth;if(w>0&&prevSW===0&&t
 setInterval(()=>{const _n=Date.now(),_dt=_n-lastT;lastT=_n;if(_dt>8000)offlineGain(_dt/1000);if(dun){if(Date.now()>dun.end){log(dun.ch?"⌛ Défi échoué : "+DX().n+" niveau "+dun.ch+" (temps écoulé)":dun.k==="rr"?"⌛ Temps écoulé : "+RRD.rn+" t’échappe… "+(dun.bt?"Ta prime reste active : retente quand tu veux.":"Tu peux réessayer tant qu’il rôde dans la zone."):dun.bw?"⌛ Temps écoulé : "+EVD.b+" t’échappe… Tu peux réessayer tant qu’il survole la zone.":"⌛ Temps écoulé : "+DX().n+" échoué (entrée perdue)");const wasCh=!!dun.ch;autoDun=false;dun=null;spawn();if(wasCh){chSig="";setView("challenge")}ui();return}bar()}if(conf){if(Date.now()>conf.end){log("⌛ Confrontation perdue : "+conf.name);conf=null;spawn();ui();return}bar()}let t=dps()/10;if(Date.now()<bleedEnd)t+=cd()*0.5;autoAcc+=(fx("a")+EQ("a")+0.3*((S.eb||{}).a||0)+0.2*(msR().a||0))*(1+0.06*(S.fg.gA||0))/10;while(autoAcc>=0.999){autoAcc-=1;t+=cd()*(critRoll()?critM():1)}if((curV==="raid"||curV==="eq")&&!dun&&!conf)t=0; /* onglet Raids : la zone est en pause (plus de farm d’équipement de bas niveau) */if(t>0)dmg(t)},100);
 dgMinFix();hpTarget();setInterval(ui,1500);
 if(S.balMsg){delete S.balMsg;log("⚖️ Le jeu a été rééquilibré : des chiffres plus petits du début à la fin. Ta progression (or, sorts, zones, objets, renaissances) repart de zéro ; tes collections et tes hauts faits sont conservés.");try{hfToast("Nouvelle version : jeu rééquilibré")}catch(e){}save()};
-/* === GAINS HORS-LIGNE : récapitulatif de l'or gagné pendant l'absence (50 % du rythme normal en zone, 8 h maximum) === */
+/* === GAINS HORS-LIGNE : récapitulatif de l'or gagné pendant l'absence (25 % du rythme normal en zone, 8 h maximum) === */
 let lastT=S.ls||Date.now();
 setInterval(()=>{S.ls=Date.now();save()},5000);
 window.addEventListener("beforeunload",()=>{S.ls=Date.now();save()});
 /* classes en arrière-plan : la classe qu’on ne joue pas continue de farmer sa zone (or seulement, 25 %, 4 h max), récupéré quand on la reprend */
-const BG_R=0.25,BG_CAP=4*3600;
+const BG_R=0.25,BG_CAP=4*3600,OFF_R=0.25; /* 23/12 : jeu fermé 50 % → 25 % (8 h max inchangées) */
+/* or par seconde en zone sans cliquer. Plafond : 1 monstre par seconde (or d’un monstre = PV × 2 × GM ÷ 3 ; le ÷ 3 manquait avant le 23/12, d’où 3 fois trop d’or en zone facile) */
+const afkRate=()=>Math.min((dps()+fx("a")*cd())*GM()/(3*HPM*ZF(S.zone)),Math.ceil(Z[S.zone].hp*2)*GM()/3);
 function bgGain(sec,from){
  if(!S.cls||dun||conf)return;
- const capped=Math.min(sec,BG_CAP),rate=Math.min((dps()+fx("a")*cd())*GM()/(3*HPM*ZF(S.zone))*BG_R,Math.ceil(Z[S.zone].hp*2)*GM()*BG_R),g=Math.floor(rate*capped);
+ const capped=Math.min(sec,BG_CAP),rate=afkRate()*BG_R,g=Math.floor(rate*capped);
  if(!(g>0))return;
  S.gold+=g;save();
  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),dur=(h?h+" h ":"")+m+" min";
@@ -2731,7 +2754,7 @@ function bgGain(sec,from){
 }
 function offlineGain(sec){
  if(!S.cls||dun||conf)return;
- const capped=Math.min(sec,28800),rate=Math.min((dps()+fx("a")*cd())*GM()/(3*HPM*ZF(S.zone))*0.5,Math.ceil(Z[S.zone].hp*2)*GM()*0.5),g=Math.floor(rate*capped); /* plafond : 1 monstre par seconde au maximum */
+ const capped=Math.min(sec,28800),rate=afkRate()*OFF_R,g=Math.floor(rate*capped); /* plafond : 1 monstre par seconde au maximum */
  if(!(g>0))return;
  S.gold+=g;save();
  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),dur=(h?h+" h ":"")+m+" min";
