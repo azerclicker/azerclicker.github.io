@@ -25,10 +25,10 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,"Times Ne
 .wrap{max-width:1280px;margin:auto;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:620px){.wrap{grid-template-columns:1.3fr 1fr}.top{grid-column:1/-1}}
 @media(min-width:900px){.wrap{grid-template-columns:1.7fr 1fr}}
-@media(min-width:1100px){#zoneView{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}#zoneView>*{grid-column:2}#zoneView>#zones{grid-column:1;grid-row:1/span 12;width:auto}#zoneView #wmap .wmi{height:min(calc(100vh - 110px),660px)}}
-@media(min-width:1500px){.wrap{max-width:1880px}#zoneView #wmap .wmi{height:min(calc(100vh - 90px),1000px)}}
+@media(min-width:1100px){#zoneView{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}#zoneView>*{grid-column:2}#zoneView>#zones{grid-column:1;grid-row:1/span 12;width:auto}#zoneView #wmap .wmi{height:min(calc(calc(100vh / var(--uz,1)) - 110px),660px)}}
+@media(min-width:1500px){.wrap{max-width:1880px}#zoneView #wmap .wmi{height:min(calc(calc(100vh / var(--uz,1)) - 90px),1000px)}}
 /* grand écran : la carte du monde devient une colonne fixe à gauche, sur toute la hauteur ; le reste de la page se décale à droite */
-@media(min-width:1300px){:root{--mh:calc(100vh - 194px)}body.wmside .wrap{margin-left:calc(var(--mh)*.555 + 34px);margin-right:10px;max-width:none}body.wmside #zoneView{display:block}body.wmside #zoneView>#zones{position:fixed;left:10px;top:10px;bottom:10px;z-index:5;width:calc(var(--mh)*.555 + 14px);box-sizing:border-box;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow:hidden}body.wmside #zoneView #wmap .wmi{height:var(--mh)}body.wmside #wmT{margin-bottom:0}}
+@media(min-width:1300px){:root{--mh:calc(calc(100vh / var(--uz,1)) - 194px)}body.wmside .wrap{margin-left:calc(var(--mh)*.555 + 34px);margin-right:10px;max-width:none}body.wmside #zoneView{display:block}body.wmside #zoneView>#zones{position:fixed;left:10px;top:10px;bottom:10px;z-index:5;width:calc(var(--mh)*.555 + 14px);box-sizing:border-box;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow:hidden}body.wmside #zoneView #wmap .wmi{height:var(--mh)}body.wmside #wmT{margin-bottom:0}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
 h1{margin:0;font-size:20px;color:var(--ac)}h2{margin:0 0 8px;font-size:15px;color:var(--ac)}
 .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
@@ -82,7 +82,7 @@ body.smh.indun #mqLine,body.smh.indun #gdLine{display:none!important} /* 21/12 :
 #zH{user-select:none;margin:0 0 6px;font-size:14px}.bagT{cursor:pointer;user-select:none}.bagT::after{content:" ▾";color:var(--mut);font-size:12px;font-weight:normal}.bagcl .bagT::after{content:" ▸"}.bagcl>:not(.sh-h){display:none!important}.bagcl .sh-h>:not(.bagT){display:none!important}.bagcl .sh-h>.bagT+.mut{display:inline!important}
 #zones{display:block}#zones.cl #wmT,#zones.cl #wmap{display:none}
 #wmT{display:flex;gap:6px;margin-bottom:6px}#wmT button{flex:1;padding:5px 6px;font-size:12px}#wmT button.on{background:var(--ac);color:#1b150d;border-color:var(--ac)}
-#wmap{display:flex;justify-content:center;background:rgba(0,0,0,.25);border:1px solid var(--bd);border-radius:8px;padding:4px}#wmap .wmi{height:min(560px,72vh)}#wmap .wmi img{height:100%;object-fit:fill}.wmi .wms{position:absolute;transform:translate(-50%,-50%);z-index:3;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #3a8ee0;background:#10202e;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.7);overflow:hidden;font-size:13px;line-height:1}
+#wmap{display:flex;justify-content:center;background:rgba(0,0,0,.25);border:1px solid var(--bd);border-radius:8px;padding:4px}#wmap .wmi{height:min(560px,calc(72vh / var(--uz,1)))}#wmap .wmi img{height:100%;object-fit:fill}.wmi .wms{position:absolute;transform:translate(-50%,-50%);z-index:3;width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #3a8ee0;background:#10202e;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.7);overflow:hidden;font-size:13px;line-height:1}
 .wmi .wms.cty{overflow:visible}.cnw{position:absolute;top:-9px;right:-16px;font-size:9px;padding:0 4px;pointer-events:none}
 .wms.cty{width:28px;height:28px;border-color:#e0b040;background:#2a1e08;font-size:16px;z-index:4}
 .wms img{width:100%;height:100%;border-radius:50%;object-fit:cover}.wmi .wms svg{width:16px;height:16px}
@@ -213,6 +213,15 @@ body.smh.indun #mqLine,body.smh.indun #gdLine{display:none!important} /* 21/12 :
 .mpo{color:#ffd24a;font-weight:600}.mpa{color:#c9ccd6;font-weight:600}.mpc{color:#d08a4e;font-weight:600}
 .pop.crit{color:#ff6a3d;font-size:1.35em;text-shadow:0 0 6px rgba(255,106,61,.6)}
 @keyframes u{to{transform:translateY(-40px);opacity:0}}
+
+/* 23/12 : petit écran (page réduite automatiquement) : blocs du haut resserrés */
+#shopList .up{justify-content:flex-start;gap:8px}#shopList .up>div{flex:1;min-width:0}#shopList .up>button{min-width:150px}
+body.ptt{padding:8px}body.ptt .wrap{gap:8px}body.ptt .top{padding:6px 12px}
+body.ptt .wrap>*,body.ptt #zoneView>*{min-width:0}body.ptt #zH{margin:0}
+body.ptt #mqLine{padding:4px 8px;flex-wrap:nowrap;gap:8px;margin:4px 0}body.ptt #mqLine .mqo{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.ptt #mqLine .mqp,body.ptt #mqLine .mqw,body.ptt #mqLine button{white-space:nowrap}body.ptt #mqLine>span[style]{display:none}
+body.ptt #zinfo{margin:2px 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.ptt #stage{margin:4px auto}
+body.ptt #rrBanner{padding:4px 10px;margin:4px 0;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}body.ptt #rrBanner[style*="none"]{display:none}body.ptt #rrBanner>div.mut{display:none}body.ptt #rrBanner button{margin-left:auto;padding:2px 9px;font-size:12px}
+body.ptt #wmT button{white-space:nowrap;padding:5px 3px;font-size:11px}body.ptt.wmside{--mh:calc(100vh / var(--uz,1) - 212px)}body.ptt .sh-bagg{grid-template-columns:repeat(7,minmax(0,58px))}
 </style></head><body>
 <div class="wrap">
 <div class="card top"><h1>⚔️ AzerClicker</h1>
@@ -297,6 +306,7 @@ body.smh.indun #mqLine,body.smh.indun #gdLine{display:none!important} /* 21/12 :
 <div id="stwin" style="display:none;position:fixed;inset:0;z-index:9996;background:#000a;align-items:center;justify-content:center;padding:14px"><div class="card" style="max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:18px 22px"><div style="display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0">📊 Statistiques et records</h2><button id="stclose">Fermer</button></div><div id="stbody" style="margin-top:8px"></div></div></div>
 <div id="mqwin" style="display:none;position:fixed;inset:0;z-index:9996;background:#000a;align-items:center;justify-content:center;padding:14px"><div class="card" style="max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:18px 22px" id="mqbody"></div></div>
 <div id="nwwin" style="display:none;position:fixed;inset:0;z-index:9997;background:#000a;align-items:center;justify-content:center;padding:14px"><div class="card" style="max-width:520px;width:100%;max-height:90vh;overflow:auto"><h2>✨ Quoi de neuf ?</h2><div id="nwbody"></div><div style="display:flex;gap:6px;margin-top:10px"><button id="nwfb">💬 Donner mon avis</button><button id="nwclose" style="margin-left:auto">C’est parti !</button></div></div></div>
+<div id="uzT" class="mut" style="display:none;text-align:center;font-size:13px;margin:14px 0 0;cursor:pointer"></div>
 <div id="gver" class="mut" style="text-align:center;font-size:12px;margin:14px 0 6px;cursor:pointer" title="Voir les nouveautés"></div>
 <div id="svwin" style="display:none;position:fixed;inset:0;z-index:9998;background:#000a;align-items:center;justify-content:center;padding:14px"><div class="card" style="max-width:560px;width:100%;max-height:90vh;overflow:auto"><h2>💾 Sauvegarde de la partie</h2>
 <div class="mut" style="margin-bottom:8px">Ta partie (toutes les classes, la forge, la collection, les essences et les hauts faits) est enregistrée dans ce navigateur. Exporte-la pour la reprendre sur un autre appareil ou la garder en sécurité.</div>
@@ -460,7 +470,7 @@ const S0=()=>({bal:2,tut:{off:0,d:{}},mats:{},fg:{},bk:{},fac:null,cls:null,pc:{
    - copies de secours : « azer1_prever » (la partie telle qu’elle était avec la version précédente du jeu, gardée jusqu’à la prochaine mise à jour),
      « azer1_bk1/2/3 » (copies automatiques toutes les 10 minutes, les 3 dernières) ;
    - valeurs par défaut complétées en profondeur (deepDef) pour les anciennes sauvegardes. */
-const GAMEVER="2026.12.23.2";
+const GAMEVER="2026.12.23.3";
 const deepDef=(d,o)=>{for(const k in d){const dv=d[k],ov=o[k];if(ov===undefined||(ov===null&&dv!==null))o[k]=dv;else if(dv&&typeof dv==="object"&&!Array.isArray(dv)&&ov&&typeof ov==="object"&&!Array.isArray(ov))deepDef(dv,ov)}return o};
 const SVK=["azer1_prever","azer1_bk1","azer1_bk2","azer1_bk3"];
 const svBkRead=k=>{try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&x.d&&x.t){const o=JSON.parse(x.d);if(o&&typeof o==="object"&&Array.isArray(o.kills))return x}}catch(e){}return null};
@@ -487,6 +497,20 @@ if(S.bal!==2){const fresh=()=>({gold:0,kills:Z.map(()=>0),boss:Z.map(()=>0),dd:{
 {const o="Gorge des Vents brûlants|"+"Chef de forge Sombrefer",n="Gorge des Vents brûlants|Surveillant Maltorius";if(S.col[o]&&!S.col[n]){S.col[n]=S.col[o];delete S.col[o]}if(S.bk[o]&&!S.bk[n]){S.bk[n]=S.bk[o];delete S.bk[o]}}
 if(S.v!==2){S.v=2;S.kills[2]=0;S.boss[2]=0;if(S.zone>2)S.zone=0}
 {const ok="Les Carmines|"+"Chef de guerre rochenoire",nk="Les Carmines|Tharil’zun";if(S.col[ok]&&!S.col[nk]){S.col[nk]=S.col[ok];delete S.col[ok]}if(S.bk[ok]&&!S.bk[nk]){S.bk[nk]=S.bk[ok];delete S.bk[ok]}}
+/* 23/12 : PETIT ÉCRAN. Quand la fenêtre est petite (portable avec Windows à 125/150 %), toute la page est réduite automatiquement (comme Ctrl + molette) pour viser une fenêtre utile de ≈ 1690 × 728 px. Jamais en dessous de ≈ 1,1 pixel réel par pixel de page (texte lisible), jamais sur grand écran ni sous 1000 px de large.
+   UZ = réduction en cours ; vpW/vpH = fenêtre en pixels de page ; rct = rectangle en pixels de page. Les règles @media sont recalculées car le navigateur les compare à la vraie fenêtre. */
+let UZ=1,UZauto=1,UZr=1;const vpW=()=>innerWidth/UZ,vpH=()=>innerHeight/UZ;
+const rct=e=>{const r=e.getBoundingClientRect();return UZr===1?r:{left:r.left/UZr,right:r.right/UZr,top:r.top/UZr,bottom:r.bottom/UZr,width:r.width/UZr,height:r.height/UZr}};
+const uzOff=()=>{try{return localStorage.getItem("azer_uz")==="off"}catch(e){return false}};
+function uzSet(){
+ const lo=Math.max(.7,Math.min(.9,1.125/(devicePixelRatio||1)));let z=innerWidth<1000?1:Math.max(lo,Math.min(1,innerWidth/1690,innerHeight/728));
+ if(innerWidth>=1690||innerHeight>=820||z>.96||!(window.CSS&&CSS.supports("zoom","0.8")))z=1;
+ UZauto=Math.round(z*100)/100;z=uzOff()?1:UZauto;const ch=z!==UZ;UZ=z;
+ const h=document.documentElement;h.style.zoom=z<1?z:"";h.style.setProperty("--uz",z);document.body.classList.toggle("ptt",z<1);
+ for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.media&&/\dpx/.test(r.media.mediaText)){if(!r._m0)r._m0=r.media.mediaText;const t=r._m0.replace(/([\d.]+)px/g,(m,n)=>+(n*z).toFixed(1)+"px");if(r.media.mediaText!==t)r.media.mediaText=t}}
+ if(z<1){const t=document.createElement("div");t.style.cssText="position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden";document.body.appendChild(t);UZr=t.getBoundingClientRect().width/100||1;t.remove()}else UZr=1; /* anciens navigateurs : rectangles déjà en pixels de page */
+ const b=$("uzT");if(b){b.style.display=UZauto<1?"":"none";b.textContent="🔍 Affichage "+(uzOff()?"normal · l’adapter à mon petit écran":"adapté à ton petit écran · revenir à la taille normale")}
+ return ch}
 let mob,hp,max,isBoss,conf=null,champ=false,autoAcc=0,gmax=0,rz=null,mobT=0;const MOBMIN=1000; /* durée de vie minimale d’un monstre (ms) : 1 monstre par seconde au maximum */
 /* Équilibrage : multiplicateur des PV de TOUS les monstres (1 = équilibré ; 0.5 = monstres deux fois plus faibles, sans changer l'or gagné). */
 const GOLDX=3; /* multiplicateur de base de l'or gagné */
@@ -793,15 +817,15 @@ let lastSW=760,prevSW=-1;const stW=()=>{const w=$("stage").clientWidth;if(w>0)la
 /* 16/12 : la scène de combat tient dans l’écran (nom, barre de vie, PV et chrono visibles sans défiler) :
    on limite sa largeur pour que sa hauteur (fixée par le format de l’image) laisse la place en dessous. */
 const STAGE_BELOW=100,SMALL_H=820;
-function fitStage(){const st=$("stage");if(!st)return;st.style.maxWidth="";const sm=window.innerHeight<SMALL_H;document.body.classList.toggle("smh",sm);document.body.classList.toggle("indun",!!dun);if(!st.classList.contains("onmap")||(!dun&&!sm))return; /* 21/12 : petit écran (fenêtre < SMALL_H px de haut) : la carte de zone rétrécit aussi pour garder nom + barre de vie visibles ; grand écran inchangé */ /* 16/12 : seulement en donjon/raid/événement (là où PV et chrono comptent) ; les cartes de zone gardent toute la largeur */
+function fitStage(){const st=$("stage");if(!st)return;st.style.maxWidth="";const sm=vpH()<SMALL_H;document.body.classList.toggle("smh",sm);document.body.classList.toggle("indun",!!dun);if(!st.classList.contains("onmap")||(!dun&&!sm))return; /* 21/12 : petit écran (fenêtre < SMALL_H px de haut) : la carte de zone rétrécit aussi pour garder nom + barre de vie visibles ; grand écran inchangé */ /* 16/12 : seulement en donjon/raid/événement (là où PV et chrono comptent) ; les cartes de zone gardent toute la largeur */
  const m=(getComputedStyle(st).aspectRatio||"").match(/([\d.]+)\s*\/\s*([\d.]+)/);if(!m)return;const ratio=(+m[1])/(+m[2]);
- const top=st.getBoundingClientRect().top+window.scrollY,avail=Math.max(sm?170:260,window.innerHeight-top-(dun?STAGE_BELOW:55));
+ const top=rct(st).top+(window.scrollY/UZ),avail=Math.max(sm?170:260,vpH()-top-(dun?STAGE_BELOW:UZ<1?72:55));
  const w=st.parentElement?st.parentElement.clientWidth:st.clientWidth;if(avail*ratio<w)st.style.maxWidth=Math.floor(avail*ratio)+"px"}
-let fitT=0;window.addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{try{placeMob()}catch(e){}},150)});
+let fitT=0;window.addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{try{uzSet();placeMob()}catch(e){}},150)});
 /* bulle de survol des icônes de donjon/raid sur la carte de zone */
 function dgTipInit(){const st=$("stage");if(!st||st.dataset.tipok)return;st.dataset.tipok=1;let tp=null;
  st.addEventListener("mouseover",e=>{const el=e.target.closest(".dgn");if(!el||!el.dataset.tip)return;if(!tp){tp=document.createElement("div");tp.id="dgTip";st.appendChild(tp)}
-  tp.innerHTML=el.dataset.tip;tp.style.display="block";const r=el.getBoundingClientRect(),sr=st.getBoundingClientRect();let x=r.left-sr.left+r.width/2,y=r.top-sr.top;
+  tp.innerHTML=el.dataset.tip;tp.style.display="block";const r=rct(el),sr=rct(st);let x=r.left-sr.left+r.width/2,y=r.top-sr.top;
   tp.style.left="0px";tp.style.top="0px";const w=tp.offsetWidth,h=tp.offsetHeight;x=Math.max(4,Math.min(sr.width-w-4,x-w/2));y=y-h-8;if(y<4)y=r.bottom-sr.top+8;tp.style.left=x+"px";tp.style.top=y+"px"});
  st.addEventListener("mouseout",e=>{const el=e.target.closest(".dgn");if(el&&tp&&!el.contains(e.relatedTarget))tp.style.display="none"})}
 function placeMob(){try{dgTipInit();if(dun){const tp=$("dgTip");if(tp)tp.style.display="none"}}catch(e){}
@@ -1037,7 +1061,7 @@ function shopUI(){
  if(sig!==shopSig){shopSig=sig;box.innerHTML="";
   zs.forEach(z=>{const p=shopPrice(z),d=document.createElement("div");d.className="up";d.dataset.z=z;
    d.innerHTML=`<div>${MAT[z]} <span class="mut">— ${poH(p)} l’unité · en stock : <b class="stk">0</b></span></div>`;
-   [1,5].forEach(n=>{const b=document.createElement("button");b.dataset.n=n;b.textContent="×"+n+" · "+fmt(p*n);b.onclick=()=>shopBuy(z,n);d.appendChild(b)});
+   [1,5].forEach(n=>{const b=document.createElement("button");b.dataset.n=n;b.innerHTML="×"+n+" · "+poH(p*n);b.onclick=()=>shopBuy(z,n);d.appendChild(b)});
    box.appendChild(d)})}
  box.querySelectorAll(".up").forEach(d=>{const z=+d.dataset.z,p=shopPrice(z);d.querySelector(".stk").textContent=S.mats[z]||0;d.querySelectorAll("button").forEach(b=>{b.disabled=S.gold<p*(+b.dataset.n)})})}
 
@@ -1079,7 +1103,7 @@ function rcolInit(){const col=$("rcol");if(!col||col.dataset.ok)return;col.datas
  let drag=null;
  col.addEventListener("pointerdown",e=>{const g=e.target.closest(".grip");if(!g)return;e.preventDefault();drag=g.parentElement;drag.classList.add("drg")});
  document.addEventListener("pointermove",e=>{if(!drag)return;const sib=[...col.children].filter(w=>w!==drag&&!w.classList.contains("hid"));
-  for(const w of sib){const r=w.getBoundingClientRect();if(e.clientY<r.top+r.height/2){if(drag.nextElementSibling!==w)col.insertBefore(drag,w);return}}col.appendChild(drag)});
+  for(const w of sib){const r=rct(w);if((e.clientY/UZ)<r.top+r.height/2){if(drag.nextElementSibling!==w)col.insertBefore(drag,w);return}}col.appendChild(drag)});
  const end=()=>{if(!drag)return;drag.classList.remove("drg");drag=null;try{localStorage.setItem("azer_rord",JSON.stringify([...col.children].map(w=>w.dataset.k)))}catch(e){}};
  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);}
 function prUI(){
@@ -1625,7 +1649,7 @@ $("svdl").onclick=()=>{const c=svExport(),b=new Blob([c],{type:"text/plain"}),a=
    (récupérés via « Obtenir le lien prérempli » dans Google Forms). Tant que FB.form est vide, le message est copié dans le presse-papiers. */
 const FB={form:"https://docs.google.com/forms/d/e/1FAIpQLScJ8BChJToYq0e7dEX5cOF-yGxPuzc5sRZcGScOlzMSZ1BBoA/viewform",f:{type:"entry.1085839050",note:"entry.1038051007",msg:"entry.1913547317",nick:"entry.1496825022",ctx:"entry.938001040",save:"entry.502504670"},contact:""};
 const FBT=["🐞 Bug","⚖️ Équilibrage","💡 Idée","🎨 Graphismes","❓ Pas clair","💬 Autre"];
-const NEWS=[["2026.12.23.2",["💤 Or gagné jeu fermé : 25 % de ce que tu gagnes en jouant (au lieu de 50 %), toujours 8 h maximum. Un bug donnait aussi 3 fois trop d’or dans les zones faciles, jeu fermé comme pour les classes en arrière-plan : il est corrigé. L’or déjà gagné est conservé."]],["2026.12.23",["💬 Une petite question « Le jeu te plaît ? » apparaît une seule fois, quand tu termines ta première zone du palier 5.", "🐞 Correction d’un problème de chargement qui pouvait toucher certaines anciennes sauvegardes."]],["2026.12.21.2",["📈 Sorts : leur niveau maximum dépend maintenant du palier débloqué (5 au palier 1, 8 au palier 2, 11 au palier 3, 13 au palier 4, puis normal). Les premiers niveaux coûtent aussi plus cher : la progression du début est plus posée.", "📜 Quêtes du journal : aux paliers 1 à 3, les quêtes de zone rapportent moins d’or (elles en donnaient bien plus que les monstres eux-mêmes)."]]] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
+const NEWS=[["2026.12.23.3",["💻 Petits écrans et portables : l’affichage s’adapte tout seul pour garder la carte, la barre de vie et les premiers sorts visibles. Un lien en bas de page permet de revenir à la taille normale.", "⏱️ Le combat continue normalement quand le jeu est dans un onglet caché. Avant, les dégâts ralentissaient mais pas le chrono, ce qui faisait échouer des donjons.", "🧺 Marchand de composants : les prix des boutons sont affichés en pièces d’or, d’argent et de cuivre."]],["2026.12.23.2",["💤 Or gagné jeu fermé : 25 % de ce que tu gagnes en jouant (au lieu de 50 %), toujours 8 h maximum. Un bug donnait aussi 3 fois trop d’or dans les zones faciles, jeu fermé comme pour les classes en arrière-plan : il est corrigé. L’or déjà gagné est conservé."]],["2026.12.23",["💬 Une petite question « Le jeu te plaît ? » apparaît une seule fois, quand tu termines ta première zone du palier 5.", "🐞 Correction d’un problème de chargement qui pouvait toucher certaines anciennes sauvegardes."]],["2026.12.21.2",["📈 Sorts : leur niveau maximum dépend maintenant du palier débloqué (5 au palier 1, 8 au palier 2, 11 au palier 3, 13 au palier 4, puis normal). Les premiers niveaux coûtent aussi plus cher : la progression du début est plus posée.", "📜 Quêtes du journal : aux paliers 1 à 3, les quêtes de zone rapportent moins d’or (elles en donnaient bien plus que les monstres eux-mêmes)."]]] /* 21/12 : vidé avant l’ouverture aux joueurs ; anciennes notes dans notes-de-version-archive.json */;
 const ERRS=[];let errToast=0;
 const errAdd=(m,src)=>{ERRS.push(new Date().toLocaleTimeString("fr-FR")+" "+String(m).slice(0,200)+(src?" @"+src:""));if(ERRS.length>5)ERRS.shift();
  if(!errToast){errToast=1;try{hfToast("⚠️ Un petit problème est survenu. Tu peux le signaler avec 💬 Donner mon avis.")}catch(e){}}};
@@ -1633,7 +1657,7 @@ window.addEventListener("error",e=>errAdd(e.message,(e.filename||"").split("/").
 window.addEventListener("unhandledrejection",e=>errAdd("promesse : "+((e.reason&&e.reason.message)||e.reason)));
 let fbType=null,fbNote=0,fbLast=0;
 function fbCtx(){let p="?",d="?",pu="?";try{p=Math.max(1,...WLD().filter(zOpen).map(zPal))}catch(e){}try{d=fmt(dps())}catch(e){}try{pu=fmt(eqD())}catch(e){}
- return ["Version : "+GAMEVER,"Faction : "+(S.fac?FAC[S.fac].n:"—")+" · Classe : "+(S.cls?CL[S.cls].n:"—"),"Palier max ouvert : "+p+" · Zone : "+(Z[S.zone]?Z[S.zone].n:"?")+(dun?" · dans : "+DX().n:""),"DPS : "+d+" · Dégâts estimés : "+pu+" · Or : "+fmt(S.gold||0),"Renaissances : "+(S.pn||0)+" · Essences : "+(S.es||0)+" · Perles : "+(S.pr||0),"Écran : "+innerWidth+"×"+innerHeight+" · "+navigator.userAgent.slice(0,140),"Erreurs récentes : "+(ERRS.length?"\n  "+ERRS.join("\n  "):"aucune")].join("\n")}
+ return ["Version : "+GAMEVER,"Faction : "+(S.fac?FAC[S.fac].n:"—")+" · Classe : "+(S.cls?CL[S.cls].n:"—"),"Palier max ouvert : "+p+" · Zone : "+(Z[S.zone]?Z[S.zone].n:"?")+(dun?" · dans : "+DX().n:""),"DPS : "+d+" · Dégâts estimés : "+pu+" · Or : "+po(S.gold||0),"Renaissances : "+(S.pn||0)+" · Essences : "+(S.es||0)+" · Perles : "+(S.pr||0),"Écran : "+innerWidth+"×"+innerHeight+" · zoom "+devicePixelRatio+(UZ<1?" · réduit à "+UZ:"")+" · "+navigator.userAgent.slice(0,140),"Erreurs récentes : "+(ERRS.length?"\n  "+ERRS.join("\n  "):"aucune")].join("\n")}
 function fbOpen(t){$("fbwin").style.display="flex";$("fbmsgout").textContent="";if(t)fbType=t;fbDraw();$("fbctxv").textContent=fbCtx();setTimeout(()=>$("fbmsg").focus(),50)}
 function fbDraw(){$("fbtype").innerHTML=FBT.map(t=>`<button data-t="${t}" class="${fbType===t?"on":""}" style="font-size:12px;padding:3px 9px">${t}</button>`).join("");
  $("fbstar").innerHTML=[1,2,3,4,5].map(n=>`<span data-n="${n}" style="color:${n<=fbNote?"#f0b030":"#5a4a30"}">★</span>`).join("")}
@@ -1666,6 +1690,10 @@ async function fbSend(){
  }else{try{await navigator.clipboard.writeText(txt);out.textContent="📋 Ton message a été copié. Colle-le"+(FB.contact?" à : "+FB.contact:" là où tu échanges avec le créateur du jeu")+".";out.style.color="#2ecc71"}catch(e){$("fbmsg").value=txt;$("fbmsg").select();out.textContent="Copie le texte ci-dessus (Ctrl+C) et envoie-le au créateur du jeu."}}
 }
 $("fbsend").onclick=fbSend;
+$("uzT").onclick=()=>{try{localStorage.setItem("azer_uz",uzOff()?"on":"off")}catch(e){}uzSet();placeMob();window.scrollTo(0,0)};
+try{uzSet();placeMob()}catch(e){}
+/* petit écran : une annonce (monstre rare, dragon, quête) qui apparaît ou disparaît au-dessus de la carte la fait réajuster */
+let fitTop=null;setInterval(()=>{try{if(vpH()>=SMALL_H||document.hidden)return;const st=$("stage"),t=Math.round(rct(st).top+window.scrollY/UZ);if(st.offsetParent&&fitTop!==null&&Math.abs(t-fitTop)>3)placeMob();fitTop=t}catch(e){}},500);
 /* 23/12 : « Le jeu te plaît ? », une seule fois, quand une zone du palier 5 est terminée (toutes les zones inférieures ouvertes), hors donjon. Réponse dans le même Google Forms : sujet « 💬 Autre » (une valeur inconnue serait refusée), pouce au début du message. S.avi : 1 = répondu ou fermé. */
 let avV=0;
 function avEnd(t){S.avi=1;save();const w=$("avwin");if(!w)return;if(t){w.innerHTML='<div style="text-align:center;color:var(--ok)">✅ Merci pour ton avis !</div>';setTimeout(()=>w.remove(),3500)}else w.remove()}
@@ -2438,7 +2466,7 @@ function eqTipShow(id,e){const it=S.eq.r.find(x=>x.id===id);if(!it)return;let t=
  t.style.borderColor=c;
  t.innerHTML=`<b style="color:${c};font-size:14px">${esc(it.n)}</b><div class="mut">${EQR[it.r].n} · ${sl.n}${it.set?` · <b style="color:#3fae5a">T${itTier(it)}</b>`:""}</div><div style="margin:4px 0">${[it.b,it.b2,it.b3].filter(Boolean).map(x=>esc(eqTxt(x))).join("<br>")}</div><div class="mut" style="font-size:11px">Source : ${esc(it.src)}</div><hr><div class="mut" style="margin-bottom:2px">Si tu l’équipes :</div>${ln("Puissance",a.P,b.P)}${ln("DPS",a.d,b.d)}${ln("Dégâts de clic",a.c,b.c)}${cp.st===2&&cp.tip?`<div style="color:#e67e22">${esc(cp.tip)}</div>`:""}${st}<hr><div><span class="mut">À la place de :</span> ${cur?`<span style="color:${EQR[cur.r].c}">${esc(cur.n)}</span><br><span class="mut">${[cur.b,cur.b2,cur.b3].filter(Boolean).map(x=>esc(eqTxt(x))).join(" · ")}</span>`:"emplacement vide"}</div><div class="mut" style="font-size:11px;margin-top:4px">Clic : détail et actions · double-clic : équiper${it.lk?" · 🔒 bloqué":""}</div>`;
  t.style.display="block";eqTipMove(e)}
-function eqTipMove(e){const t=$("eqTip");if(!t||t.style.display!=="block")return;const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+18,y=e.clientY+18;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);t.style.left=x+"px";t.style.top=y+"px"}
+function eqTipMove(e){const t=$("eqTip");if(!t||t.style.display!=="block")return;const w=t.offsetWidth,h=t.offsetHeight;let x=(e.clientX/UZ)+18,y=(e.clientY/UZ)+18;if(x+w>vpW()-8)x=(e.clientX/UZ)-w-18;if(y+h>vpH()-8)y=Math.max(8,vpH()-h-8);t.style.left=x+"px";t.style.top=y+"px"}
 function eqTipHide(){const t=$("eqTip");if(t)t.style.display="none"}
 let bagCl=false;try{bagCl=localStorage.getItem("azer_bag")==="1"}catch(e){} /* sac repliable */
 function eqUI(){
@@ -2616,7 +2644,7 @@ function wqFill(p,ids){const sig=ids.map(i=>{const q=S.dq.q[i];return q?q.have+"
   return "<div class='wqi'><b>"+dqTxt(q)+"</b><div class='wqb'><div style='width:"+pc+"%;background:"+(ok?"#2ecc71":"#c9a030")+"'></div></div><div class='mut'>"+Math.min(q.have,q.need)+" / "+q.need+" — "+dqRTxt(q)+"</div>"+(ok?"<button data-q='"+i+"'>✅ Rendre la quête</button>":"")+"</div>"}).join("")+"<button data-j='1' class='mut' style='margin-top:4px'>📜 Ouvrir le journal</button>";}
 function wqRefresh(){const p=$("wqPop");if(!p||!wqIds||!p.isConnected)return;wqFill(p,wqIds)}
 function wqPop(ids,mk){const mp=$("wmap");if(!mp)return;let p=$("wqPop");if(p)p.remove();p=document.createElement("div");p.id="wqPop";wqIds=ids;
- const r=mk.getBoundingClientRect(),R=mp.getBoundingClientRect();p.style.left=Math.max(4,Math.min(R.width-244,r.left-R.left-120))+"px";p.style.top=(r.top-R.top+18)+"px";
+ const r=rct(mk),R=rct(mp);p.style.left=Math.max(4,Math.min(R.width-244,r.left-R.left-120))+"px";p.style.top=(r.top-R.top+18)+"px";
  wqFill(p,ids);
  p.onclick=e=>{e.stopPropagation();const t=e.target.closest("button");if(!t)return;if(t.dataset.x){p.remove();return}if(t.dataset.j){p.remove();msFromCity=false;document.querySelector("#questView .vback").textContent="← Retour à la carte";setView("quest");return}if(t.dataset.q!==undefined){dqClaim(+t.dataset.q);p.remove();dqSig="";uiSig.z="";ui()}};
  mp.appendChild(p)}
@@ -2680,14 +2708,14 @@ function tutDone(id){S.tut.d[id]=1;tutHide();save()}
 function tutTick(){
  if(!S.tut||S.tut.off||!S.cls||(($("fac")||{}).style||{}).display==="flex"||document.querySelector("#svbad"))return tutHide();
  TUT.forEach(x=>{if(!S.tut.d[x.id]&&x.done())S.tut.d[x.id]=1});
- const vis=x=>{const e=document.querySelector(x.sel);if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0};const x=[TUT[2]].concat(TUT).find(x=>!S.tut.d[x.id]&&x.ok()&&vis(x)); /* le boss passe avant les autres bulles quand il est là */
+ const vis=x=>{const e=document.querySelector(x.sel);if(!e)return false;const r=rct(e);return r.width>0&&r.height>0};const x=[TUT[2]].concat(TUT).find(x=>!S.tut.d[x.id]&&x.ok()&&vis(x)); /* le boss passe avant les autres bulles quand il est là */
  if(!x)return tutHide();
- const el=document.querySelector(x.sel);let r=el.getBoundingClientRect();if(el instanceof SVGElement){const cx=r.left+r.width/2,cy=r.top+r.height/2;r={left:cx-10,right:cx+10,top:cy-10,bottom:cy+10,width:20,height:20}} /* zone de la carte : on pointe son centre */
+ const el=document.querySelector(x.sel);let r=rct(el);if(el instanceof SVGElement){const cx=r.left+r.width/2,cy=r.top+r.height/2;r={left:cx-10,right:cx+10,top:cy-10,bottom:cy+10,width:20,height:20}} /* zone de la carte : on pointe son centre */
  let b=$("tutB");if(!b||tutCur!==x.id){if(b)b.remove();b=document.createElement("div");b.id="tutB";const n=Math.min(TUT.length,TUT.filter(t=>S.tut.d[t.id]).length+1);
   b.innerHTML=`<span class="ta"></span><div class="tt">Astuce ${n}/${TUT.length}</div><div>${typeof x.t==="function"?x.t():x.t}</div><div class="tb"><button data-tu="off">Passer le tutoriel</button><button data-tu="ok">Compris</button></div>`;
   b.onclick=e=>{const k=e.target.dataset.tu;if(k==="ok")tutDone(x.id);else if(k==="off"){S.tut.off=1;tutHide();save()}};document.body.appendChild(b);tutCur=x.id}
- const bw=b.offsetWidth,bh=b.offsetHeight,sx=window.scrollX,sy=window.scrollY,cx=r.left+r.width/2;
- let left=Math.max(8,Math.min(window.innerWidth-bw-8,cx-bw/2)),below=r.bottom+bh+16<window.innerHeight||r.top<bh+16;
+ const bw=b.offsetWidth,bh=b.offsetHeight,sx=(window.scrollX/UZ),sy=(window.scrollY/UZ),cx=r.left+r.width/2;
+ let left=Math.max(8,Math.min(vpW()-bw-8,cx-bw/2)),below=r.bottom+bh+16<vpH()||r.top<bh+16;
  const top=below?r.bottom+12:r.top-bh-12;b.className=below?"tdn":"tup";b.style.left=(left+sx)+"px";b.style.top=(top+sy)+"px";
  const a=b.querySelector(".ta");a.style.left=Math.max(8,Math.min(bw-26,cx-left-9))+"px";
 }
@@ -2708,7 +2736,7 @@ function ui(){try{rcolInit()}catch(e){}try{upStUI()}catch(e){}try{dqCdUI()}catch
  if(usig!==uiSig.u){uiSig.u=usig;$("ups").innerHTML="";
  UL().forEach(u=>{
   const d=document.createElement("div");d.className="up";
-  {const k0=Object.keys(u.fx)[0],nx=u.fx[k0]*(k0=="a"?1:Math.pow(u.g,L(u.id)))*(1+FGS*(S.fg[u.id]||0)),un={d:"DPS",c:"dégâts/clic",m:"% de DPS",a:"clic auto/s"}[k0]||"",vv=k0=="m"?Math.round(nx*1000)/10:k0=="a"?Math.round(nx*100)/100:Math.max(1,Math.round(nx*pr2())),dt=k0=="l"?u.d:"prochain niveau : +"+vv.toLocaleString("fr-FR")+" "+un+(/saignement/.test(u.d)?" (saignement)":"");
+  {const k0=Object.keys(u.fx)[0],nx=u.fx[k0]*(k0=="a"?1:Math.pow(u.g,L(u.id)))*(1+FGS*(S.fg[u.id]||0)),un={d:"DPS",c:"dégâts/clic",m:"% de DPS",a:"clic auto/s"}[k0]||"",vv=k0=="m"?Math.round(nx*1000)/10:k0=="a"?Math.round(nx*100)/100:Math.max(1,Math.round(nx*pr2())),dt=k0=="l"?u.d:L(u.id)>=maxl0(u)?"niveau maximum atteint":"prochain niveau : +"+vv.toLocaleString("fr-FR")+" "+un+(/saignement/.test(u.d)?" (saignement)":"");
   d.innerHTML="<div>"+u.n+" <span class='mut'>niv. "+L(u.id)+"/"+maxl(u)+"<br>"+dt+"</span></div>";}
   const mx=L(u.id)>=maxl(u),pn=prl(u),b=document.createElement("button");b.innerHTML=mx?(L(u.id)<maxl0(u)?"Max · palier":"Max"):"💰 "+poH(cost(u))+(pn?" · 🔮 "+pn:"");b.disabled=mx||S.gold<cost(u)||(S.pr||0)<pn;if(mx&&L(u.id)<maxl0(u))b.title="Débloque le palier suivant pour monter ce sort plus haut";if(pn&&!mx)b.title="Demande aussi "+pn+" perle"+(pn>1?"s":"")+" de puissance (tu en as "+(S.pr||0)+") — elles tombent sur les boss de fin de donjon, sur les boss intermédiaires à partir du T5 et dans les raids";
   b.onclick=()=>{if(!mx&&S.gold>=cost(u)&&(S.pr||0)>=pn){S.gold-=cost(u);S.pr=(S.pr||0)-pn;S.lv[u.id]=L(u.id)+1;save();ui()}};
@@ -2729,10 +2757,18 @@ function ui(){try{rcolInit()}catch(e){}try{upStUI()}catch(e){}try{dqCdUI()}catch
 }
 let svLock=false; /* pendant un import : plus aucune sauvegarde, sinon la partie actuelle écraserait la sauvegarde importée avant le rechargement */
 function save(){if(svLock||SVBAD)return;const j=JSON.stringify(S);try{localStorage.setItem("azer1",j)}catch(e){ /* stockage plein : on libère les copies de secours les plus anciennes, la partie passe avant */ ["azer1_bk3","azer1_bk2","azer1_bad","azer1_bk1"].some(k=>{try{localStorage.removeItem(k);localStorage.setItem("azer1",j);return true}catch(e2){return false}})}}
-$("mob").onclick=e=>{const c=critRoll();stC(c);dmg(cd()*(c?critM():1),e.clientX,e.clientY,c)};
+$("mob").onclick=e=>{const c=critRoll();stC(c);dmg(cd()*(c?critM():1),(e.clientX/UZ),(e.clientY/UZ),c)};
 /* taille des monstres : si le monstre a changé de salle pendant que l’onglet Zones était masqué, on recalcule sa taille au retour */
 try{new ResizeObserver(()=>{const w=$("stage").clientWidth;if(w>0&&prevSW===0&&typeof mob!=="undefined"&&mob)placeMob();prevSW=w}).observe($("stage"))}catch(e){}
-setInterval(()=>{const _n=Date.now(),_dt=_n-lastT;lastT=_n;if(_dt>8000)offlineGain(_dt/1000);if(dun){if(Date.now()>dun.end){log(dun.ch?"⌛ Défi échoué : "+DX().n+" niveau "+dun.ch+" (temps écoulé)":dun.k==="rr"?"⌛ Temps écoulé : "+RRD.rn+" t’échappe… "+(dun.bt?"Ta prime reste active : retente quand tu veux.":"Tu peux réessayer tant qu’il rôde dans la zone."):dun.bw?"⌛ Temps écoulé : "+EVD.b+" t’échappe… Tu peux réessayer tant qu’il survole la zone.":"⌛ Temps écoulé : "+DX().n+" échoué (entrée perdue)");const wasCh=!!dun.ch;autoDun=false;dun=null;spawn();if(wasCh){chSig="";setView("challenge")}ui();return}bar()}if(conf){if(Date.now()>conf.end){log("⌛ Confrontation perdue : "+conf.name);conf=null;spawn();ui();return}bar()}let t=dps()/10;if(Date.now()<bleedEnd)t+=cd()*0.5;autoAcc+=(fx("a")+EQ("a")+0.3*((S.eb||{}).a||0)+0.2*(msR().a||0))*(1+0.06*(S.fg.gA||0))/10;while(autoAcc>=0.999){autoAcc-=1;t+=cd()*(critRoll()?critM():1)}if((curV==="raid"||curV==="eq")&&!dun&&!conf)t=0; /* onglet Raids : la zone est en pause (plus de farm d’équipement de bas niveau) */if(t>0)dmg(t)},100);
+/* BATTEMENT DU COMBAT (23/12). Chrome ralentit les onglets cachés (1 battement/s, puis 1/min) alors que le chrono suit l’heure réelle : on perdait ses donjons en regardant un autre onglet.
+   1) les dégâts suivent le temps écoulé (k = nombre de dixièmes de seconde) et non le nombre de battements ;
+   2) un « worker » donne le rythme : lui n’est pas ralenti dans un onglet caché ;
+   3) si le navigateur gèle quand même la page plus de 1,5 s (veille, onglet endormi), le chrono et les bonus en cours sont mis en pause pendant ce temps. */
+function tick(){const _n=Date.now(),_dt=_n-lastT;if(_dt>=0&&_dt<50)return;const _p=lastT;lastT=_n;if(_dt>8000)offlineGain(_dt/1000);
+ const k=Math.max(1,Math.min(15,_dt/100)),gel=_dt>1500?_dt-100:0;if(gel){if(dun)dun.end+=gel;if(conf)conf.end+=gel;if(dun||conf){if(buffEnd>_p)buffEnd+=gel;if(bleedEnd>_p)bleedEnd+=gel}}
+ if(dun){if(Date.now()>dun.end){log(dun.ch?"⌛ Défi échoué : "+DX().n+" niveau "+dun.ch+" (temps écoulé)":dun.k==="rr"?"⌛ Temps écoulé : "+RRD.rn+" t’échappe… "+(dun.bt?"Ta prime reste active : retente quand tu veux.":"Tu peux réessayer tant qu’il rôde dans la zone."):dun.bw?"⌛ Temps écoulé : "+EVD.b+" t’échappe… Tu peux réessayer tant qu’il survole la zone.":"⌛ Temps écoulé : "+DX().n+" échoué (entrée perdue)");const wasCh=!!dun.ch;autoDun=false;dun=null;spawn();if(wasCh){chSig="";setView("challenge")}ui();return}bar()}if(conf){if(Date.now()>conf.end){log("⌛ Confrontation perdue : "+conf.name);conf=null;spawn();ui();return}bar()}let t=dps()/10*k;if(Date.now()<bleedEnd)t+=cd()*0.5*k;autoAcc+=(fx("a")+EQ("a")+0.3*((S.eb||{}).a||0)+0.2*(msR().a||0))*(1+0.06*(S.fg.gA||0))/10*k;while(autoAcc>=0.999){autoAcc-=1;t+=cd()*(critRoll()?critM():1)}if((curV==="raid"||curV==="eq")&&!dun&&!conf)t=0; /* onglet Raids : la zone est en pause (plus de farm d’équipement de bas niveau) */if(t>0)dmg(t)}
+setInterval(tick,100);
+try{const wk=new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),100)"],{type:"text/javascript"})));wk.onmessage=tick;wk.onerror=()=>{}}catch(e){}
 dgMinFix();hpTarget();setInterval(ui,1500);
 if(S.balMsg){delete S.balMsg;log("⚖️ Le jeu a été rééquilibré : des chiffres plus petits du début à la fin. Ta progression (or, sorts, zones, objets, renaissances) repart de zéro ; tes collections et tes hauts faits sont conservés.");try{hfToast("Nouvelle version : jeu rééquilibré")}catch(e){}save()};
 /* === GAINS HORS-LIGNE : récapitulatif de l'or gagné pendant l'absence (25 % du rythme normal en zone, 8 h maximum) === */
@@ -2795,7 +2831,7 @@ function useAb(k){
  else if(S.cls=="g"){
   const a=WA[k];if(!a||!S.ab[k]||now<wReady[k])return;
   wReady[k]=now+a.cd*msv("r");
-  if(k=="h"){const r=$("mob").getBoundingClientRect();log("🪓 Frappe héroïque !");dmg(cd()*15,r.left+r.width/2,r.top+20)}
+  if(k=="h"){const r=rct($("mob"));log("🪓 Frappe héroïque !");dmg(cd()*15,r.left+r.width/2,r.top+20)}
   else{bleedEnd=now+8000*msv("p");log("🩸 Pourfendre : l’ennemi saigne !")}
  }
  abUI();
